@@ -1,0 +1,24 @@
+name: Build IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          unzip -o photo-assistant-ios-prototype.zip
+          ls -la
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build unsigned IPA
+        run: bash photo-assistant-ios/scripts/build-ipa.sh
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhotoAssistant-unsigned-ipa
+          path: photo-assistant-ios/PhotoAssistant-unsigned.ipa
+          if-no-files-found: error
